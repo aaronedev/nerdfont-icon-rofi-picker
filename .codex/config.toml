@@ -1,0 +1,11 @@
+# BEGIN codex-serena managed v1
+[mcp_servers.serena]
+command = "/home/psy/dotfiles/codex/.local/bin/codex-serena"
+args = ["serve", "--project", "/home/psy/dev/apps/nerdfont-icon-rofi-picker"]
+cwd = "/home/psy/dev/apps/nerdfont-icon-rofi-picker"
+enabled = true
+required = false
+startup_timeout_sec = 90
+tool_timeout_sec = 120
+enabled_tools = ["initial_instructions", "get_symbols_overview", "find_symbol", "find_referencing_symbols", "find_declaration", "find_implementations", "get_diagnostics_for_file", "get_diagnostics_for_symbol"]
+# END codex-serena managed v1

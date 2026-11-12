@@ -1,0 +1,3 @@
+project_name: nerdfont-icon-rofi-picker
+language_servers:
+- bash
