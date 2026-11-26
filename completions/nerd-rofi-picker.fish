@@ -1,0 +1,7 @@
+complete -c nerd-rofi-picker -s q -l query -xr -d 'Pre-fill the search filter'
+complete -c nerd-rofi-picker -s m -l mode -xra 'glyph name hex css' -d 'Value copied on Enter'
+complete -c nerd-rofi-picker -s u -l update -d 'Force a data update'
+complete -c nerd-rofi-picker -l stdout -d 'Write the selected value to stdout'
+complete -c nerd-rofi-picker -l print -d 'Alias for --stdout'
+complete -c nerd-rofi-picker -s h -l help -d 'Show help'
+complete -c nerd-rofi-picker -s V -l version -d 'Show version'

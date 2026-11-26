@@ -1,0 +1,11 @@
+#compdef nerd-rofi-picker
+
+_arguments -s \
+  '(-q --query)'{-q,--query}'[pre-fill the search filter]:query:' \
+  '(-m --mode)'{-m,--mode}'[value copied on Enter]:mode:(glyph name hex css)' \
+  '(-u --update)'{-u,--update}'[force a data update]' \
+  '--stdout[write the selected value to stdout]' \
+  '--print[alias for --stdout]' \
+  '(-h --help)'{-h,--help}'[show help]' \
+  '(-V --version)'{-V,--version}'[show version]' \
+  '1:query:'
