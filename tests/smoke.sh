@@ -71,6 +71,18 @@ output="$("$REPO_DIR/nerd_rofi_picker.sh" --stdout --mode glyph 'math;')"
 assert_eq "nf-linux-libreofficemath" "$output" "Alt+n overrides the default mode"
 rm -f "$TMP_DIR/rofi.exit"
 
+printf '1\n' >"$TMP_DIR/rofi.exit"
+output="$("$REPO_DIR/nerd_rofi_picker.sh" --stdout --mode glyph 'math;')"
+assert_eq "" "$output" "rofi cancel (exit 1) exits 0 with no output"
+rm -f "$TMP_DIR/rofi.exit"
+
+printf '2\n' >"$TMP_DIR/rofi.exit"
+if "$REPO_DIR/nerd_rofi_picker.sh" --stdout --mode glyph 'math;' >/dev/null 2>&1; then
+  fail "unexpected rofi error (exit 2) should not exit 0"
+fi
+pass "unexpected rofi error (exit 2) fails"
+rm -f "$TMP_DIR/rofi.exit"
+
 if "$REPO_DIR/nerd_rofi_picker.sh" --mode bogus >/dev/null 2>&1; then
   fail "invalid mode was accepted"
 fi

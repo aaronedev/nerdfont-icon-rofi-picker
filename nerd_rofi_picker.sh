@@ -254,48 +254,48 @@ main() {
 
   while (($# > 0)); do
     case "$1" in
-      -h|--help)
-        usage
-        exit 0
-        ;;
-      -V|--version)
-        printf '%s %s\n' "$PROGRAM_NAME" "$VERSION"
-        exit 0
-        ;;
-      -u|--update)
-        force_update=true
-        shift
-        ;;
-      -q|--query)
-        (($# >= 2)) || die "Option '$1' requires an argument."
-        query="$2"
-        shift 2
-        ;;
-      -m|--mode)
-        (($# >= 2)) || die "Option '$1' requires an argument."
-        mode="${2,,}"
-        shift 2
-        ;;
-      --stdout|--print)
-        PRINT_ONLY=true
-        shift
-        ;;
-      --)
-        shift
-        while (($# > 0)); do
-          [[ -z "$query" ]] || die "Only one query may be given."
-          query="$1"
-          shift
-        done
-        ;;
-      -?*)
-        die "Unknown option: '$1' (try --help)."
-        ;;
-      *)
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -V | --version)
+      printf '%s %s\n' "$PROGRAM_NAME" "$VERSION"
+      exit 0
+      ;;
+    -u | --update)
+      force_update=true
+      shift
+      ;;
+    -q | --query)
+      (($# >= 2)) || die "Option '$1' requires an argument."
+      query="$2"
+      shift 2
+      ;;
+    -m | --mode)
+      (($# >= 2)) || die "Option '$1' requires an argument."
+      mode="${2,,}"
+      shift 2
+      ;;
+    --stdout | --print)
+      PRINT_ONLY=true
+      shift
+      ;;
+    --)
+      shift
+      while (($# > 0)); do
         [[ -z "$query" ]] || die "Only one query may be given."
         query="$1"
         shift
-        ;;
+      done
+      ;;
+    -?*)
+      die "Unknown option: '$1' (try --help)."
+      ;;
+    *)
+      [[ -z "$query" ]] || die "Only one query may be given."
+      query="$1"
+      shift
+      ;;
     esac
   done
 
@@ -311,8 +311,8 @@ main() {
   query="${query%"${query##*[![:space:]]}"}"
 
   case "$mode" in
-    glyph|name|hex|css) ;;
-    *) die "Invalid mode '${mode}'. Expected: glyph, name, hex, or css." ;;
+  glyph | name | hex | css) ;;
+  *) die "Invalid mode '${mode}'. Expected: glyph, name, hex, or css." ;;
   esac
 
   require_cmd rofi
@@ -465,6 +465,9 @@ if __name__ == '__main__':
   rofi_status=$?
   set -e
 
+  if [[ $rofi_status -eq 1 ]]; then
+    exit 0
+  fi
   if [[ $rofi_status -ne 0 && $rofi_status -ne 10 && $rofi_status -ne 11 && $rofi_status -ne 12 ]]; then
     exit 1
   fi
@@ -474,32 +477,32 @@ if __name__ == '__main__':
 
   local action
   case "$rofi_status" in
-    0) action="$mode" ;;
-    10) action="name" ;;
-    11) action="hex" ;;
-    12) action="css" ;;
+  0) action="$mode" ;;
+  10) action="name" ;;
+  11) action="hex" ;;
+  12) action="css" ;;
   esac
 
   local final_text=""
   local desc=""
 
   case "$action" in
-    glyph)
-      final_text=$(extract_glyph "$choice")
-      desc="Glyph: $(extract_desc "$choice")"
-      ;;
-    name)
-      final_text=$(extract_name "$choice")
-      desc="Names: $final_text"
-      ;;
-    hex)
-      final_text=$(extract_hex "$choice")
-      desc="Hex: $final_text"
-      ;;
-    css)
-      final_text=$(extract_css "$choice")
-      desc="CSS: $final_text"
-      ;;
+  glyph)
+    final_text=$(extract_glyph "$choice")
+    desc="Glyph: $(extract_desc "$choice")"
+    ;;
+  name)
+    final_text=$(extract_name "$choice")
+    desc="Names: $final_text"
+    ;;
+  hex)
+    final_text=$(extract_hex "$choice")
+    desc="Hex: $final_text"
+    ;;
+  css)
+    final_text=$(extract_css "$choice")
+    desc="CSS: $final_text"
+    ;;
   esac
 
   copy_to_clipboard "$final_text" "$desc"
