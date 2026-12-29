@@ -458,14 +458,24 @@ if __name__ == '__main__':
     add_env_var "$env_name" "${!env_name-}"
   done < <(compgen -e)
 
+  [[ -r "$PROCESSED_CACHE" ]] || die "Cannot read processed cache: ${PROCESSED_CACHE}"
+
+  local rofi_err
+  rofi_err=$(mktemp)
+  TMP_FILES_TO_CLEAN+=("$rofi_err")
+
   local choice
   local rofi_status
   set +e
-  choice=$(env -i "${clean_env[@]}" rofi "${rofi_args[@]}" <"$PROCESSED_CACHE")
+  choice=$(env -i "${clean_env[@]}" rofi "${rofi_args[@]}" <"$PROCESSED_CACHE" 2>"$rofi_err")
   rofi_status=$?
   set -e
 
-  if [[ $rofi_status -eq 1 ]]; then
+  if [[ -s "$rofi_err" ]]; then
+    cat "$rofi_err" >&2
+  fi
+
+  if [[ $rofi_status -eq 1 && ! -s "$rofi_err" ]]; then
     exit 0
   fi
   if [[ $rofi_status -ne 0 && $rofi_status -ne 10 && $rofi_status -ne 11 && $rofi_status -ne 12 ]]; then

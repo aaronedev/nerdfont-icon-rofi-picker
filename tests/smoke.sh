@@ -34,6 +34,9 @@ mkdir -p "$STUB_DIR" "$TMP_DIR/home" "$TMP_DIR/cache/nerd-rofi-picker"
 cat >"$STUB_DIR/rofi" <<EOF
 #!/usr/bin/env bash
 printf '%s\n' "\$@" > "${TMP_DIR}/rofi.args"
+if [[ -f "${TMP_DIR}/rofi.stderr" ]]; then
+  cat "${TMP_DIR}/rofi.stderr" >&2
+fi
 printf '%s\n' ' nf linux libreofficemath'
 if [[ -f "${TMP_DIR}/rofi.exit" ]]; then
   read -r status < "${TMP_DIR}/rofi.exit"
@@ -73,8 +76,16 @@ rm -f "$TMP_DIR/rofi.exit"
 
 printf '1\n' >"$TMP_DIR/rofi.exit"
 output="$("$REPO_DIR/nerd_rofi_picker.sh" --stdout --mode glyph 'math;')"
-assert_eq "" "$output" "rofi cancel (exit 1) exits 0 with no output"
+assert_eq "" "$output" "rofi cancel (exit 1, no stderr) exits 0 with no output"
 rm -f "$TMP_DIR/rofi.exit"
+
+printf '1\n' >"$TMP_DIR/rofi.exit"
+printf 'cannot open display\n' >"$TMP_DIR/rofi.stderr"
+if "$REPO_DIR/nerd_rofi_picker.sh" --stdout --mode glyph 'math;' >/dev/null 2>&1; then
+  fail "rofi startup failure (exit 1 with stderr) should not exit 0"
+fi
+pass "rofi startup failure (exit 1 with stderr) fails"
+rm -f "$TMP_DIR/rofi.exit" "$TMP_DIR/rofi.stderr"
 
 printf '2\n' >"$TMP_DIR/rofi.exit"
 if "$REPO_DIR/nerd_rofi_picker.sh" --stdout --mode glyph 'math;' >/dev/null 2>&1; then
