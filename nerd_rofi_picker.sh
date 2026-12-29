@@ -467,7 +467,7 @@ if __name__ == '__main__':
   local choice
   local rofi_status
   set +e
-  choice=$(env -i "${clean_env[@]}" rofi "${rofi_args[@]}" <"$PROCESSED_CACHE" 2>"$rofi_err")
+  choice=$(env -i "${clean_env[@]}" rofi "${rofi_args[@]}" 2>"$rofi_err" <"$PROCESSED_CACHE")
   rofi_status=$?
   set -e
 
